@@ -81,16 +81,17 @@ class HomeActivity : Activity() {
 
         val header = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(px(6), px(8), 0, px(14))
+            setPadding(px(6), px(8), 0, 0)
         }
         header.addView(label("rynx VYRA", 26f, android.graphics.Color.WHITE).apply {
             typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL)
             letterSpacing = -0.02f
             maxLines = 1
         }, LinearLayout.LayoutParams(0, -2, 1f))
-        header.addView(iconButton(R.drawable.ic_apps, "Launchpad") {
+        val apps = iconButton(R.drawable.ic_apps, "Launchpad") {
             startActivity(Intent(this, LaunchpadActivity::class.java))
-        })
+        }
+        header.addView(apps)
         if (!Managed.load(this).incognitoOff) {
             header.addView(iconButton(R.drawable.ic_incognito, "Incognito") { openHub(0) })
         }
@@ -101,6 +102,16 @@ class HomeActivity : Activity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         })
         content.addView(header)
+        val hint = label("Touch and hold a Hub to edit", 11f, MUTED).apply { setPadding(0, 0, 0, px(14)) }
+        content.addView(hint)
+        // Starts exactly under the Launchpad (grid) icon on every screen width.
+        apps.addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+            val size = apps.drawable.intrinsicWidth
+            val icon = left + (right - left - size) / 2 + size / 6
+            // Never past the screen edge (narrow phones, large font size).
+            val room = hint.width - hint.paint.measureText(hint.text.toString())
+            hint.translationX = if (hint.width > 0) minOf(icon.toFloat(), maxOf(0f, room)) else icon.toFloat()
+        }
 
         val all = hubIds()
         val tags = all.map(::tagOf).filter { it.isNotEmpty() }.distinct()

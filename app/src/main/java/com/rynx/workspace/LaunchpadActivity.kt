@@ -127,8 +127,8 @@ class LaunchpadActivity : Activity() {
         }
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         header.addView(iconButton(R.drawable.ic_back, "Back") { finish() })
-        header.addView(label("Launchpad", 20f, Color.WHITE, bold = true).apply { setPadding(px(8), 0, 0, 0) },
-            LinearLayout.LayoutParams(0, -2, 1f))
+        val title = label("Launchpad", 20f, Color.WHITE, bold = true).apply { setPadding(px(8), 0, 0, 0) }
+        header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
         header.addView(glassButton(R.drawable.ic_lock, "App Lock") { AppLock.settings(this) })
         header.addView(glassButton(R.drawable.ic_bold_tune, "Grid size") { gridSize() })
         header.addView(glassButton(R.drawable.ic_bold_add, "Add shortcut") { addSite() })
@@ -136,6 +136,14 @@ class LaunchpadActivity : Activity() {
 
         val active = hubs()
         val items = Launchpad.read(this).filter { it.hub in active }
+        if (items.isNotEmpty()) {
+            val hint = label("Touch and hold an app to edit", 11f, MUTED).apply { setPadding(0, px(4), 0, px(10)) }
+            root.addView(hint)
+            // Starts exactly under the "L" of the title.
+            title.addOnLayoutChangeListener { _, left, _, _, _, _, _, _, _ ->
+                hint.translationX = (left + title.paddingLeft).toFloat()
+            }
+        }
         val pages = items.chunked(columns * rows)
         page = page.coerceIn(0, (pages.size - 1).coerceAtLeast(0))
 

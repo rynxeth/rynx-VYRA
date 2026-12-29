@@ -13,8 +13,8 @@ android {
         applicationId = "os.aryan.browser1"
         minSdk = 28
         targetSdk = 35
-        versionCode = 46
-        versionName = "2.9.2"
+        versionCode = 33
+        versionName = "1.0.3"
     }
 
     val keystorePath = System.getenv("KEYSTORE_FILE")
