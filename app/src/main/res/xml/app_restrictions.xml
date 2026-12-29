@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction android:key="URLBlocklist" android:title="@string/policy_blocklist" android:restrictionType="string" />
+    <restriction android:key="URLAllowlist" android:title="@string/policy_allowlist" android:restrictionType="string" />
+    <restriction android:key="ForceGoogleSafeSearch" android:title="@string/policy_safe_search" android:restrictionType="bool" android:defaultValue="false" />
+    <restriction android:key="IncognitoModeAvailability" android:title="@string/policy_incognito" android:restrictionType="integer" android:defaultValue="0" />
+</restrictions>

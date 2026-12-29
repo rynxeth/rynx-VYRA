@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="policy_blocklist">Blocked websites (JSON array)</string>
+    <string name="policy_allowlist">Allowed websites (JSON array)</string>
+    <string name="policy_safe_search">Force Google SafeSearch</string>
+    <string name="policy_incognito">Incognito availability (1 turns it off)</string>
+</resources>
