@@ -6,10 +6,10 @@
 
 <p align="center">
 <a href="https://github.com/rynxeth/rynx-VYRA/releases/latest/download/rynx-vyra.apk"><img src="assets/apk.svg" width="49%" alt="Download APK"></a>
-<a href="https://github.com/rynxeth/rynx-VYRA/archive/refs/tags/v2.9.2.zip"><img src="assets/source.svg" width="49%" alt="Download source ZIP"></a>
+<a href="https://github.com/rynxeth/rynx-VYRA/archive/refs/tags/v1.0.3.zip"><img src="assets/source.svg" width="49%" alt="Download source ZIP"></a>
 </p>
 
-<p align="center">Version 2.9.2 &nbsp;•&nbsp; Android 9+ &nbsp;•&nbsp; Free &nbsp;•&nbsp; Open source (GPL-3.0)</p>
+<p align="center">Version 1.0.3 &nbsp;•&nbsp; Android 9+ &nbsp;•&nbsp; Free &nbsp;•&nbsp; Open source (GPL-3.0)</p>
 
 <p align="center">
 <a href="https://github.com/rynxeth/rynx-VYRA/discussions/categories/announcements"><img src="assets/announce.svg" width="48%" alt="announce"></a>
@@ -32,14 +32,9 @@ Every account gets its own **Hub**: a separate space with its own logins, cookie
 
 **Who it is for:** people with separate work and personal accounts, freelancers handling client accounts, and anyone who customises websites with their own scripts.
 
-## What’s new in 2.9.2
+## What’s new in 1.0.3
 
-- First open-source release on GitHub
-- Lightweight: System WebView, no third-party libraries
-- Up to 20 isolated Hubs for multiple accounts
-- Launchpad with fingerprint, PIN or password lock
-- Add Script, Incognito and Reader mode
-- Print or save any page as PDF
+- Added on-screen hints for editing Hubs and Launchpad apps.
 
 ## <img src="assets/screens.svg" width="30" align="top" alt=""> Screenshots
 
